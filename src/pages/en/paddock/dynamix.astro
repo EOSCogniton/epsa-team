@@ -1,0 +1,206 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+// 1. On utilise import.meta.glob avec { eager: true } pour charger directement les fichiers
+const imageFiles = import.meta.glob('/src/assets/dynamix/*.{jpg,jpeg,png,webp}', { eager: true });
+
+// 2. import.meta.glob renvoie un objet. On le transforme en tableau pour pouvoir faire un .map() dessus
+const images = Object.values(imageFiles);
+---
+<Layout title="Dynamix">
+	<section class="page-hero">
+    <div class="hero-content">
+      <h1 class="racing-title">Dynamix</h1>
+      <p class="subtitle">Dynamix is the first car designed and built by EPSA and its partners to compete in Formula Student. The aim for this car was to use the knowledge gained from the SIA Trophy to develop a high-performing, reliable vehicle able to complete all the Formula Student events. </p>
+      <p class="subtitle">Dynamix took part in Formula Student ITALY, held from 28 August to 1 September 2014, where we finished 24th out of 44.</p>
+      <p class="subtitle">Dynamix also took part in Formula Student UK, from 9 to 12 July 2015. With a very fine 20th place out of 96, Dynamix won the Best Newcomer award, which rewards the best new entrant of the event.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+      <h2 class="section-label">TECHNICAL DATA</h2>
+      <ul class="specs-list">
+        <li><strong>Name:</strong> Dynamix</li>
+        <li><strong>Year built:</strong> 2014</li>
+        <li><strong>Type:</strong> Open single-seater</li>
+        <li><strong>Powertrain:</strong> Combustion</li>
+      </ul>
+    </div>
+    <div class="image-block">
+      <img src="/logo_dynamix.png"/>
+    </div>
+  </section>
+
+
+  <div class="carousel-wrapper">
+  <button class="carousel-btn prev" aria-label="Previous image">&#10094;</button>
+  
+  <div class="carousel-track-container">
+    <ul class="carousel-track">
+  {images.map((img: any, index: number) => (
+    <li class="carousel-slide">
+      <img src={img.default.src} alt={`Image ${index + 1}`} />
+    </li>
+  ))}
+</ul>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Next image">&#10095;</button>
+</div>
+
+</Layout>
+
+<style>
+    .intro-section {
+    margin-top: 100px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+    .section-label {
+    color: var(--red);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .text-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .image-block img {
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.5s;
+    border: 1px solid var(--border);
+  }
+
+
+	.page-hero {
+    text-align: center;
+    padding-top: 60px; /* Espace entre la ligne et le titre */
+    border-top: 1px solid var(--border); /* Ligne discrète */
+    padding-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .specs-list {
+    list-style-type: none; /* Retire les puces par défaut (optionnel) */
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
+
+  .specs-list li {
+    margin-bottom: 15px; /* Espace entre chaque ligne */
+    line-height: 1.5;
+  }
+
+
+  .carousel-wrapper {
+    margin-top: 100px;
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Taille max du carrousel */
+    margin: 0 auto;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px; /* Optionnel : bords arrondis */
+  }
+
+  .carousel-track {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.6); /* Noir semi-transparent */
+    backdrop-filter: blur(5px); /* Effet verre dépoli moderne */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Bordure discrète */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 50%; /* Boutons parfaitement ronds */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .carousel-btn:hover {
+    background: var(--red, #e60000); /* Fond rouge au survol */
+    border-color: var(--red, #e60000);
+    transform: translateY(-50%) scale(1.15); /* Le bouton grossit légèrement */
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.4); /* Ombre rouge lumineuse */
+    color: white;
+  }
+
+  /* Positionnement légèrement décollé des bords */
+  .prev { left: 15px; }
+  .next { right: 15px; }
+</style>
+
+<script>
+  function setupCarousel() {
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    const moveToSlide = (index: number) => {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    };
+
+    nextButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+      moveToSlide(currentIndex);
+    });
+
+    prevButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+      moveToSlide(currentIndex);
+    });
+
+    // Recalcule la position si on redimensionne la fenêtre (responsive)
+    window.addEventListener('resize', () => moveToSlide(currentIndex));
+  }
+
+  // Initialisation au chargement de la page
+  setupCarousel();
+</script>

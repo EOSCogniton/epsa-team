@@ -1,0 +1,49 @@
+---
+// Page affichée pour toute adresse inconnue, en français comme en anglais.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page introuvable / Page not found">
+  <section class="introuvable">
+    <p class="code">404</p>
+
+    <h1>Sortie de piste</h1>
+    <p>La page que vous cherchez n'existe pas ou a été déplacée.</p>
+    <a href="/" class="bouton">Retour à l'accueil</a>
+
+    <div lang="en" class="anglais">
+      <h2>Off track</h2>
+      <p>The page you are looking for does not exist or has been moved.</p>
+      <a href="/en/" class="bouton">Back to home</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .introuvable { text-align: center; padding: 60px 0; }
+  .code {
+    margin: 0;
+    font-size: clamp(90px, 20vw, 180px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    color: var(--red);
+  }
+  h1, h2 { display: inline-block; }
+  .anglais {
+    max-width: 500px;
+    margin: 50px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .bouton {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 25px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+</style>

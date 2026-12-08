@@ -1,0 +1,145 @@
+---
+import Layout from '../../layouts/Layout.astro';
+// 1. On utilise import.meta.glob avec { eager: true } pour charger directement les fichiers
+const imageFiles = import.meta.glob('/src/assets/ozmoz/*.{jpg,jpeg,png,webp}', { eager: true });
+
+// 2. import.meta.glob renvoie un objet. On le transforme en tableau pour pouvoir faire un .map() dessus
+const images = Object.values(imageFiles);
+---
+<Layout title="OsmoZ">
+	<section class="page-hero">
+    <div class="hero-content">
+      <h1 class="racing-title">OsmoZ</h1>
+      <p class="subtitle">Le véhicule OsmoZ est le premier prototype hybride produit par l’Écurie Piston Sport Auto et est également le deuxième véhicule d'exception de l'Ecurie. OsmoZ a remporté 3 prix prestigieux au Trophée SIA : le prix de l'innovation, le prix de la performance et le prix général.</p>
+    </div>
+  </section>
+
+  <div class="carousel-wrapper">
+  <button class="carousel-btn prev" aria-label="Image précédente">&#10094;</button>
+  
+  <div class="carousel-track-container">
+    <ul class="carousel-track">
+  {images.map((img: any, index: number) => (
+    <li class="carousel-slide">
+      <img src={img.default.src} alt={`Image ${index + 1}`} />
+    </li>
+  ))}
+</ul>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Image suivante">&#10095;</button>
+</div>
+
+</Layout>
+
+<style>
+	.page-hero {
+    text-align: center;
+    padding-top: 60px; /* Espace entre la ligne et le titre */
+    border-top: 1px solid var(--border); /* Ligne discrète */
+    padding-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .carousel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Taille max du carrousel */
+    margin: 0 auto;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px; /* Optionnel : bords arrondis */
+  }
+
+  .carousel-track {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.6); /* Noir semi-transparent */
+    backdrop-filter: blur(5px); /* Effet verre dépoli moderne */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Bordure discrète */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 50%; /* Boutons parfaitement ronds */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .carousel-btn:hover {
+    background: var(--red, #e60000); /* Fond rouge au survol */
+    border-color: var(--red, #e60000);
+    transform: translateY(-50%) scale(1.15); /* Le bouton grossit légèrement */
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.4); /* Ombre rouge lumineuse */
+    color: white;
+  }
+
+  /* Positionnement légèrement décollé des bords */
+  .prev { left: 15px; }
+  .next { right: 15px; }
+</style>
+
+<script>
+  function setupCarousel() {
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    const moveToSlide = (index: number) => {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    };
+
+    nextButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+      moveToSlide(currentIndex);
+    });
+
+    prevButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+      moveToSlide(currentIndex);
+    });
+
+    // Recalcule la position si on redimensionne la fenêtre (responsive)
+    window.addEventListener('resize', () => moveToSlide(currentIndex));
+  }
+
+  // Initialisation au chargement de la page
+  setupCarousel();
+</script>

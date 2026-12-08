@@ -1,0 +1,244 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+// 1. On utilise import.meta.glob avec { eager: true } pour charger directement les fichiers
+const imageFiles = import.meta.glob('/src/assets/virtuoz/*.{jpg,jpeg,png,webp}', { eager: true });
+
+// 2. import.meta.glob renvoie un objet. On le transforme en tableau pour pouvoir faire un .map() dessus
+const images = Object.values(imageFiles);
+---
+<Layout title="VirtuoZ">
+	<section class="page-hero">
+    <div class="hero-content">
+      <h1 class="racing-title">VirtuoZ</h1>
+      <p class="subtitle">VirtuoZ is one of EPSA's so-called exceptional vehicles. Built in 2011, this car won several prizes at its very first SIA Trophy: the innovation prize, the safety prize and the communication prize. It then underwent several modifications over the following years, particularly during the 2013 season, when the hybrid system (which lacked reliability) was replaced by a 60 L ethanol tank, ahead of EPSA's first entry in the Monte Carlo New Energies Rally. The car's weight and reliability were thus optimised, and VirtuoZ won the "Driver Performance" prize at the 2013 Monte Carlo New Energies Rally.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+      <h2 class="section-label">TECHNICAL DATA</h2>
+      <ul class="specs-list">
+        <li><strong>Name:</strong> VirtuoZ</li>
+        <li><strong>Code name:</strong> TIZY'2011</li>
+        <li><strong>Year built:</strong> 2011</li>
+        <li><strong>Type:</strong> Closed 2-seater vehicle</li>
+        <li><strong>Powertrain:</strong> Parallel hybrid (combustion (petrol) - electric)</li>
+        <li><strong>Hybrid architecture:</strong> FERT (Front Electrical Rear Thermical) with an electric motor driving each front wheel</li>
+        <li><strong>Overall width:</strong> 1800 mm</li>
+        <li><strong>Overall length:</strong> 4300 mm</li>
+        <li><strong>Height:</strong> 1100 mm</li>
+        <li><strong>Weight:</strong> 814 kg</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="image-block">
+      <img src="/motor_symbioz.jpg"/>
+    </div>
+    <div class="text-block">
+      <h2 class="section-label">POWERTRAIN AND ENERGY STORAGE</h2>
+      <p>4-wheel drive (front wheels: electric motors, rear wheels: combustion engine)</p>
+      <p>Combustion engine: Citroën C1/Peugeot 107 engine (68 hp petrol)</p>
+      <p>Gearbox: Renault R21 gearbox</p>
+      <p>Fuel tank: 10 L flexible competition tank</p>
+      <p>Electric drive: 2 Lynch LEM200-D135RAG motors (DC motors) coupled on a common shaft (2 x 22 hp)</p>
+      <p>Electrical energy storage: 4 Maxwell supercapacitors (total onboard electrical energy: 760 kJ)</p>
+      <p>Kinetic energy recovery system under braking</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+      <h2 class="section-label">CHASSIS AND RUNNING GEAR</h2>
+      <p>Welded tubular chassis </p>
+      <p>Type: 3 cells (front - rear - cockpit)</p>
+      <p>Materials: round steel tubes and aluminium plates</p>
+      <p>Independent double wishbone axles</p>
+      <p>In-house uprights</p>
+      <p>Spring-damper units: rocker wishbones front and rear</p>
+      <p>Ground clearance: 10 cm</p>
+      <p>Tyres: Michelin Energy Saver</p>
+    </div>
+    <div class="text-block">
+      <h2 class="section-label">BODYWORK</h2>
+      <p>Type: Peugeot RC Cup shell</p>
+      <p>Material: fibreglass</p>
+    </div>
+  </section>
+
+
+
+
+  <div class="carousel-wrapper">
+  <button class="carousel-btn prev" aria-label="Previous image">&#10094;</button>
+  
+  <div class="carousel-track-container">
+    <ul class="carousel-track">
+  {images.map((img: any, index: number) => (
+    <li class="carousel-slide">
+      <img src={img.default.src} alt={`Image ${index + 1}`} />
+    </li>
+  ))}
+</ul>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Next image">&#10095;</button>
+</div>
+
+</Layout>
+
+<style>
+    .intro-section {
+    margin-top: 100px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+    .section-label {
+    color: var(--red);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .text-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .image-block img {
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.5s;
+    border: 1px solid var(--border);
+  }
+
+
+	.page-hero {
+    text-align: center;
+    padding-top: 60px; /* Espace entre la ligne et le titre */
+    border-top: 1px solid var(--border); /* Ligne discrète */
+    padding-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .specs-list {
+    list-style-type: none; /* Retire les puces par défaut (optionnel) */
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
+
+  .specs-list li {
+    margin-bottom: 15px; /* Espace entre chaque ligne */
+    line-height: 1.5;
+  }
+
+
+  .carousel-wrapper {
+    margin-top: 100px;
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Taille max du carrousel */
+    margin: 0 auto;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px; /* Optionnel : bords arrondis */
+  }
+
+  .carousel-track {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.6); /* Noir semi-transparent */
+    backdrop-filter: blur(5px); /* Effet verre dépoli moderne */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Bordure discrète */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 50%; /* Boutons parfaitement ronds */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .carousel-btn:hover {
+    background: var(--red, #e60000); /* Fond rouge au survol */
+    border-color: var(--red, #e60000);
+    transform: translateY(-50%) scale(1.15); /* Le bouton grossit légèrement */
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.4); /* Ombre rouge lumineuse */
+    color: white;
+  }
+
+  /* Positionnement légèrement décollé des bords */
+  .prev { left: 15px; }
+  .next { right: 15px; }
+</style>
+
+<script>
+  function setupCarousel() {
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    const moveToSlide = (index: number) => {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    };
+
+    nextButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+      moveToSlide(currentIndex);
+    });
+
+    prevButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+      moveToSlide(currentIndex);
+    });
+
+    // Recalcule la position si on redimensionne la fenêtre (responsive)
+    window.addEventListener('resize', () => moveToSlide(currentIndex));
+  }
+
+  // Initialisation au chargement de la page
+  setupCarousel();
+</script>

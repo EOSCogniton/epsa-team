@@ -1,0 +1,90 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title } = Astro.props;
+const anglais = /^\/en(\/|$)/.test(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={anglais ? 'en' : 'fr'}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{title} | EPSA</title>
+		<link rel="icon" type="image/png" href="/favicon.png" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<slot /> 
+		</main>
+		
+		<style is:global>
+			/* Design Global Racing */
+			:root {
+				--red: #cc0000;
+				--black: #121212;
+				--gray: #1f1f1f;
+				--white: #ffffff;
+				--text: #333333;    /* texte courant */
+				--text-muted: #666666; /* texte secondaire */
+				--border: #dddddd;  /* bordures et séparateurs */
+				--surface: #f9f9f9; /* fond des cartes */
+				--shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* ombre au survol */
+			}
+			/* Le menu a un fond noir : son texte reste blanc */
+			.header {
+				--text: #ffffff;
+			}
+			/* Page en cours dans le menu */
+			html body .header .nav a[aria-current="page"] {
+				color: var(--red);
+				text-decoration: underline;
+				text-decoration-thickness: 2px;
+				text-underline-offset: 8px;
+			}
+			/* Le bouton rouge garde son texte blanc, avec un contour */
+			html body .header .nav a.btn[aria-current="page"] {
+				outline: 2px solid var(--white);
+				text-decoration: none;
+			}
+			body {
+				background-color: var(--white);
+				color: var(--black);
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				margin: 0;
+			}
+			main {
+				padding: 2rem;
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+			h1, h2 {
+				text-transform: uppercase;
+				font-style: italic; /* Style racing */
+				border-left: 5px solid var(--red);
+				padding-left: 15px;
+			}
+		</style>
+		<style is:global>
+			html, body {
+				margin: 0;
+				padding: 0;
+				overflow-x: clip; /* Empêche tout défilement horizontal sans casser les positions sticky */
+			}
+		</style>
+		<Footer />
+		<script>
+			// Surligne dans le menu la page où l'on se trouve
+			const nettoyer = (chemin: string) => chemin.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+			const ici = nettoyer(window.location.pathname);
+
+			document.querySelectorAll<HTMLAnchorElement>('.header .nav a').forEach((lien) => {
+				const cible = nettoyer(lien.pathname);
+				// Une fiche voiture (/paddock/osiriz) surligne aussi « Le Paddock »
+				const rubrique = cible !== '/' && cible !== '/en' && ici.startsWith(cible + '/');
+				if (ici === cible || rubrique) lien.setAttribute('aria-current', 'page');
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,249 @@
+---
+import Layout from '../../layouts/Layout.astro';
+// 1. On utilise import.meta.glob avec { eager: true } pour charger directement les fichiers
+const imageFiles = import.meta.glob('/src/assets/hypnoz/*.{jpg,jpeg,png,webp}', { eager: true });
+
+// 2. import.meta.glob renvoie un objet. On le transforme en tableau pour pouvoir faire un .map() dessus
+const images = Object.values(imageFiles);
+---
+<Layout title="HypnoZ">
+	<section class="page-hero">
+    <div class="hero-content">
+      <h1 class="racing-title">HypnoZ</h1>
+      <p class="subtitle">Hypnoz, caractérisée par ses portes papillon, a été le véhicule de l'EPSA contenant de loin la plus grande quantité d'intelligence embarquée : les systèmes électroniques et la loi de commande conçus pour gérer l'hybridation du véhicule étaient d'une complexité technologique supérieure à tous les véhicules précédents. Malheureusement, cette hybridation n'a jamais fait ses preuves sur la voiture, à cause de problèmes techniques survenus au cours du Trophée SIA 2012 qui n'ont jamais pu être résolus.</p>
+      <p class="subtitle">Néanmoins, une nouvelle équipe motivée a travaillé sur la voiture pendant la saison 2013 pour la rendre fonctionnelle, fiable, et prête pour le Trophée SIA 2013. La base roulante a été améliorée et testée sur circuit, et le système d'hybridation a été refait en utilisant des batteries pour le stockage d'énergie plutôt que les super-capacités, permettant ainsi une autonomie beaucoup plus importante en mode électrique. </p>
+      <p class="subtitle">Au cours de la saison 2013, HypnoZ a été exposée à un grand nombre de salons et de forums, dont les Rendez-vous Carnot, Run in Lyon (sur le stand de notre sponsor Renault Trucks) et au Forum Perspectives (sur le stand de notre sponsor ALTEN).</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+      <h2 class="section-label">FICHE TECHNIQUE</h2>
+      <ul class="specs-list">
+        <li><strong>Nom :</strong> HypnoZ</li>
+        <li><strong>Nom Code :</strong> TIZY'2012</li>
+        <li><strong>Année de réalisation :</strong> 2012</li>
+        <li><strong>Type :</strong> Véhicule fermé 2 places</li>
+        <li><strong>Motorisation :</strong> Hybride parallèle (thermique (essence) - électrique)</li>
+        <li><strong>Architecture de l'hybridation :</strong> FERT (Front Electrical Rear Thermical) avec un moteur électrique entrainant chaque roue avant</li>
+        <li><strong>Largeur hors tout :</strong> 1800 mm</li>
+        <li><strong>Longueur hors tout :</strong> 4300 mm</li>
+        <li><strong>Empattement :</strong> 2800 mm</li>
+      </ul>
+    </div>
+    <div class="image-block">
+      <img src="/logo_hypnoz.jpg"/>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="image-block">
+      <img src="/motor_hypnoz.jpg"/>
+    </div>
+    <div class="text-block">
+      <h2 class="section-label">MOTORISATION ET STOCKAGE D'ÉNERGIE</h2>
+      <p>4 roues motrices (roues avant : moteurs électriques, roues arrière : moteur thermique)</p>
+      <p>Motorisation thermique : moteur de Citroën C1/Peugeot 107 (68 ch essence)</p>
+      <p>Boite de vitesses : boite de Renault R21</p>
+      <p>Réservoir essence : réservoir souple de compétition de 10 L</p>
+      <p>Motorisation électrique : 2 moteurs Lynch LEM200-D135RAG (moteurs à courant continu) couplés sur un arbre commun (2 x 22 ch)</p>
+      <p>Stockage d'énergie électrique : 5 super-condensateurs Maxwell (énergie électrique totale embarquée : 950 kJ)</p>
+      <p>Système de récupération d'énergie cinétique au freinage</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+      <h2 class="section-label">CHASSIS ET LIAISON AU SOL</h2>
+      <p>Châssis tubulaire mécano-soudé </p>
+      <p>Type : 3 cellules (Avant - Arrière - Habitacle)</p>
+      <p>Matériaux : Tubes circulaires en acier et plaques en aluminium</p>
+      <p>Trains séparés à double triangulation</p>
+      <p>Porte-moyeux "faits maison"</p>
+      <p>Combiné amortisseur : triangles basculeurs à l'avant et à l'arrière</p>
+      <p>Garde au sol : 10 cm</p>
+      <p>Pneumatiques : Michelin Primacy</p>
+    </div>
+    <div class="text-block">
+      <h2 class="section-label">CARROSSERIE</h2>
+      <p>Type : Coque de Peugeot RC Cup</p>
+      <p>Matériau : Fibre de verre</p>
+      <p>Portières: Portes papillon</p>
+    </div>
+  </section>
+
+
+
+
+  <div class="carousel-wrapper">
+  <button class="carousel-btn prev" aria-label="Image précédente">&#10094;</button>
+  
+  <div class="carousel-track-container">
+    <ul class="carousel-track">
+  {images.map((img: any, index: number) => (
+    <li class="carousel-slide">
+      <img src={img.default.src} alt={`Image ${index + 1}`} />
+    </li>
+  ))}
+</ul>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Image suivante">&#10095;</button>
+</div>
+
+</Layout>
+
+<style>
+    .intro-section {
+    margin-top: 100px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+    .section-label {
+    color: var(--red);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .text-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .image-block img {
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.5s;
+    border: 1px solid var(--border);
+  }
+
+
+	.page-hero {
+    text-align: center;
+    padding-top: 60px; /* Espace entre la ligne et le titre */
+    border-top: 1px solid var(--border); /* Ligne discrète */
+    padding-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .specs-list {
+    list-style-type: none; /* Retire les puces par défaut (optionnel) */
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
+
+  .specs-list li {
+    margin-bottom: 15px; /* Espace entre chaque ligne */
+    line-height: 1.5;
+  }
+
+
+  .carousel-wrapper {
+    margin-top: 100px;
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Taille max du carrousel */
+    margin: 0 auto;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px; /* Optionnel : bords arrondis */
+  }
+
+  .carousel-track {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.6); /* Noir semi-transparent */
+    backdrop-filter: blur(5px); /* Effet verre dépoli moderne */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Bordure discrète */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 50%; /* Boutons parfaitement ronds */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .carousel-btn:hover {
+    background: var(--red, #e60000); /* Fond rouge au survol */
+    border-color: var(--red, #e60000);
+    transform: translateY(-50%) scale(1.15); /* Le bouton grossit légèrement */
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.4); /* Ombre rouge lumineuse */
+    color: white;
+  }
+
+  /* Positionnement légèrement décollé des bords */
+  .prev { left: 15px; }
+  .next { right: 15px; }
+</style>
+
+<script>
+  function setupCarousel() {
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    const moveToSlide = (index: number) => {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    };
+
+    nextButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+      moveToSlide(currentIndex);
+    });
+
+    prevButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+      moveToSlide(currentIndex);
+    });
+
+    // Recalcule la position si on redimensionne la fenêtre (responsive)
+    window.addEventListener('resize', () => moveToSlide(currentIndex));
+  }
+
+  // Initialisation au chargement de la page
+  setupCarousel();
+</script>

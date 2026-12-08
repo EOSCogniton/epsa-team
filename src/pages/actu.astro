@@ -1,0 +1,428 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// 1. Chargement des fichiers avec typage explicite (as any[]) pour éviter l'erreur TypeScript
+const newsletters = Object.values(
+  import.meta.glob('../data/newsletters/*.md', { eager: true })
+) as any[];
+
+// 2. Trie les newsletters de la plus récente à la plus ancienne
+newsletters.sort((a, b) => new Date(b.frontmatter.date).valueOf() - new Date(a.frontmatter.date).valueOf());
+---
+
+<Layout title="L'Actu">
+  <main class="actu-page">
+    <!-- HERO SECTION -->
+    <section class="page-hero">
+      <div class="hero-content">
+        <h1 class="da-hero-title">ACTUALITÉS<br />& MÉDIAS</h1>
+        <p class="subtitle">
+          Retrouvez les dernières avancées de l'écurie, nos newsletters et nos passages dans la presse.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION NEWSLETTERS -->
+    <section class="news-section section-wrap">
+      <h2 class="da-title">NOS DERNIÈRES <span>NEWSLETTERS</span></h2>
+      <p class="section-desc">Plongez dans les coulisses de l'EPSA : conception, essais, vie associative et partenariats.</p>
+
+      <div class="news-grid">
+        <!-- Boucle automatique sur les fichiers markdown -->
+        {newsletters.map((news, index) => (
+          <article class={`news-card ${index === 0 ? 'featured-news' : ''} ${index >= 3 ? 'extra' : ''}`}>
+            
+            <div class="news-cover">
+              {/* Assurez-vous que l'image renseignée dans 'cover' existe bien dans le dossier public/ */}
+              <img src={news.frontmatter.cover} alt={`Couverture ${news.frontmatter.title}`} />
+              
+              {/* Le badge "NOUVEAU" ne s'affiche que sur la newsletter la plus récente (index 0) */}
+              {index === 0 && <div class="news-badge">NOUVEAU</div>}
+            </div>
+
+            <div class="news-content">
+              <h3>{news.frontmatter.title}</h3>
+              <p>{news.frontmatter.description}</p>
+              
+              {/* Le bouton s'adapte s'il s'agit de la newsletter à la une */}
+              <a href={news.frontmatter.pdf} target="_blank" class={`button ${index === 0 ? 'button-primary' : 'button-light'}`}>
+                LIRE LE PDF <span>↗</span>
+              </a>
+            </div>
+
+          </article>
+        ))}
+      </div>
+
+      {/* Le bouton n'apparaît que s'il y a plus de 3 newsletters */}
+      {newsletters.length > 3 && (
+      <div class="action-center">
+        <button class="button button-light load-more" aria-expanded="false">
+          <span class="texte-plus">AFFICHER PLUS D'ÉDITIONS <span>↓</span></span>
+          <span class="texte-moins">AFFICHER MOINS D'ÉDITIONS <span>↑</span></span>
+        </button>
+      </div>
+      )}
+    </section>
+
+    <!-- SECTION MÉDIAS & PRESSE -->
+    <section class="media-section section-wrap">
+      <h2 class="da-title">L'ÉCURIE DANS <span>LES MÉDIAS</span></h2>
+      <p class="section-desc">Articles, reportages et interviews parlant du projet EPSA.</p>
+
+      <div class="media-list">
+        <!-- Article Média 1 -->
+        <a href="https://www.bfmtv.com/lyon/replay-emissions/bfm-lyon-chez-vous/video-demain-s-invente-centrale-lyon-ouvre-ses-portes-au-public_VN-202610120781.html" target="_blank" rel="noopener noreferrer" class="media-item">
+          <div class="media-date">
+            <span class="day">8</span>
+            <span class="month">OCT</span>
+          </div>
+          <div class="media-info">
+            <span class="media-source">BFM Lyon</span>
+            <h4>Les étudiants de Centrale Lyon à la fête de la science.</h4>
+          </div>
+          <div class="media-arrow">↗</div>
+        </a>
+
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .actu-page {
+    --red: #e60000;
+    --red-dark: #b91f25;
+    --text: #333;
+    --text-muted: #666;
+    --border: #ddd;
+    --surface: #fff;
+    --bg-light: #f9f9f9;
+    color: var(--text);
+  }
+
+  .section-wrap {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+    padding-block: 80px;
+  }
+
+  /* --- TYPOGRAPHIE DA --- */
+  .da-hero-title {
+    font-size: clamp(38px, 6.5vw, 76px);
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: .98;
+    color: #000;
+    margin: 0 0 20px 0;
+  }
+
+  .da-title {
+    margin: 0 0 15px 0;
+    font-size: clamp(32px, 4vw, 49px);
+    text-transform: uppercase;
+    font-style: italic;
+    font-weight: 800;
+    border-left: 5px solid var(--red); 
+    padding-left: 15px;
+    line-height: 1.2;
+    color: #000;
+  }
+
+  .da-title span {
+    color: var(--red);
+  }
+
+  .section-desc {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 700px;
+  }
+
+  /* --- HERO --- */
+  .page-hero {
+    text-align: center;
+    padding-top: 80px;
+    border-top: 1px solid var(--border);
+    padding-bottom: 40px;
+    background: var(--bg-light);
+  }
+
+  .page-hero .da-hero-title {
+    border-left: none;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* --- BOUTONS --- */
+  .button {
+    display: inline-flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 20px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .button:hover { transform: translateY(-2px); }
+  .button span { font-size: 16px; }
+  
+  .button-primary { color: white; background: var(--red); }
+  .button-primary:hover { background: var(--red-dark); }
+  
+  .button-light { color: #000; background: #fff; border-color: var(--border); }
+  .button-light:hover { background: var(--bg-light); border-color: #ccc; }
+
+  .action-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+  }
+
+  /* --- GRILLE NEWSLETTERS --- */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .news-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  }
+
+  .featured-news {
+    border-bottom: 4px solid var(--red);
+  }
+
+  .news-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.41;
+    background: #eaeaea;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .news-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .news-card:hover .news-cover img {
+    transform: scale(1.03);
+  }
+
+  .news-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 6px 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .news-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .news-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #000;
+  }
+
+  .news-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 25px 0;
+    flex: 1;
+  }
+
+  /* Newsletters masquées tant qu'on n'a pas cliqué sur le bouton */
+  .news-grid:not(.ouvert) .news-card.extra { display: none; }
+
+  /* Texte du bouton selon que la liste est ouverte ou non */
+  .load-more .texte-plus,
+  .load-more .texte-moins { display: inline-flex; align-items: center; gap: 12px; font-size: inherit; }
+  .load-more .texte-moins,
+  .load-more[aria-expanded="true"] .texte-plus { display: none; }
+  .load-more[aria-expanded="true"] .texte-moins { display: inline-flex; }
+
+  /* --- LISTE MÉDIAS --- */
+  .media-section {
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .media-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .media-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px 30px;
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-left: 4px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .media-item:hover {
+    background: #fff;
+    border-color: #ccc;
+    border-left-color: var(--red);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  .media-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    border-right: 1px solid var(--border);
+    padding-right: 25px;
+  }
+
+  .media-date .day {
+    font-size: 1.8rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .media-date .month {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #000;
+    letter-spacing: 0.1em;
+    margin-top: 5px;
+  }
+
+  .media-info {
+    flex: 1;
+  }
+
+  .media-source {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .media-info h4 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.4;
+  }
+
+  .media-arrow {
+    font-size: 1.5rem;
+    color: var(--border);
+    font-weight: bold;
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .media-item:hover .media-arrow {
+    color: var(--red);
+    transform: translateX(5px) translateY(-5px);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 900px) {
+    .news-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .section-wrap { width: min(100% - 32px, 600px); padding-block: 50px; }
+    
+    .news-grid { grid-template-columns: 1fr; }
+    
+    .media-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 20px;
+    }
+    
+    .media-date {
+      flex-direction: row;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding-right: 0;
+      padding-bottom: 10px;
+      gap: 10px;
+      width: 100%;
+      justify-content: flex-start;
+    }
+    
+    .media-date .month { margin-top: 0; }
+    
+    .media-arrow { display: none; }
+  }
+</style>
+
+<script>
+  // Affiche toutes les newsletters, ou revient aux 3 plus récentes
+  const bouton = document.querySelector('.load-more');
+  const grille = document.querySelector('.news-grid');
+
+  bouton?.addEventListener('click', () => {
+    const ouvert = grille?.classList.toggle('ouvert') ?? false;
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    // En refermant, on revient au début de la liste
+    if (!ouvert) grille?.closest('section')?.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>

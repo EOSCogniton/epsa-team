@@ -1,0 +1,211 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+const anglais = /^\/en(\/|$)/.test(Astro.url.pathname);
+---
+
+<nav class="header">
+	<div class="container">
+		<a href={anglais ? '/en/' : '/'} class="logo">
+			<img src="/epsaxecl.png" alt="EPSA" />
+		</a>
+		
+		<div class="lang">
+			<LanguageSwitcher />
+		</div>
+
+		<!-- Bouton Hamburger (invisible sur grand écran) -->
+		<button class="menu-toggle" aria-label={anglais ? 'Open menu' : 'Ouvrir le menu'}>
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		{anglais ? (
+			<ul class="nav" id="nav-menu">
+				{/* Menu anglais */}
+				<li><a href="/en/ecurie">RACING TEAM</a></li>
+				<li><a href="/en/equipe">THE CREW</a></li>
+				<li><a href="/en/paddock">THE PADDOCK</a></li>
+				<li><a href="/en/actu">NEWS</a></li>
+				<li><a href="/en/partenaires">PARTNERS</a></li>
+				<li><a href="/en/sponsoring2" class="btn">SUPPORT US</a></li>
+			</ul>
+		) : (
+			<ul class="nav" id="nav-menu">
+				{/* Menu français */}
+				<li><a href="/ecurie">L'ÉCURIE</a></li>
+				<li><a href="/equipe">L'ÉQUIPE</a></li>
+				<li><a href="/paddock">LE PADDOCK</a></li>
+				<li><a href="/actu">L'ACTU</a></li>
+				<li><a href="/partenaires">PARTENAIRES</a></li>
+				<li><a href="/sponsoring2" class="btn">NOUS SOUTENIR</a></li>
+			</ul>
+		)}
+	</div>
+</nav>
+
+<style>
+	.header { 
+		background: rgb(0, 0, 0);
+		border-bottom: 2px solid var(--red); 
+		padding: 15px 0;
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+	.container { 
+		max-width: 1200px; 
+		margin: 0 auto; 
+		display: flex; 
+		justify-content: space-between; 
+		align-items: center; 
+		padding: 0 20px; 
+	}
+	.logo {
+		display: flex;
+		align-items: center;
+		height: 100%;
+	}
+
+	.logo img {
+		height: 45px !important; 
+		width: auto !important;
+		display: block;
+		object-fit: contain; 
+	}
+	
+	.logo img:hover {
+		filter: brightness(1.2);
+		transition: 0.3s;
+	}
+	
+	.nav { 
+		display: flex; 
+		gap: 30px; 
+		align-items: center; 
+		list-style: none; 
+	}
+	
+	.nav a { 
+		color: var(--text); 
+		font-weight: 800; 
+		font-size: 13px; 
+		text-decoration: none;
+		letter-spacing: 1px;
+	}
+	
+	.nav a:hover { color: var(--red); }
+	
+	.btn { 
+		background: var(--red); 
+		color: rgb(254, 254, 254) !important; 
+		padding: 8px 18px; 
+		font-style: italic;
+	}
+	
+	.nav li { color: white; }
+
+	/* Bouton FR / EN : à gauche du menu sur grand écran */
+	.lang { margin-left: auto; }
+	.nav { margin-left: 20px; }
+
+	/* --- STYLES POUR LE MENU DÉROULANT (MOBILE) --- */
+	
+	.menu-toggle {
+		display: none;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 30px;
+		height: 21px;
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		z-index: 101; /* Pour être au-dessus du menu ouvert */
+	}
+
+	/* Les 3 barres du menu hamburger */
+	.menu-toggle span {
+		width: 100%;
+		height: 3px;
+		background-color: var(--text, white); /* Utilise votre variable --text ou blanc par défaut */
+		border-radius: 3px;
+		transition: all 0.3s ease;
+	}
+
+	/* Point de bascule pour les écrans plus petits */
+	@media (max-width: 850px) {
+		.menu-toggle {
+			display: flex;
+		}
+
+		/* Sur mobile : à côté du hamburger, visible sans ouvrir le menu */
+		.lang { margin-right: 16px; }
+		.nav { margin-left: 0; }
+
+		.nav {
+			position: absolute;
+			top: 100%; /* S'affiche juste en dessous du header */
+			left: 0;
+			width: 100%;
+			background: var(--black);
+			border-bottom: 2px solid var(--red);
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 0;
+			gap: 0;
+			
+			/* Caché par défaut avec une animation fluide */
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.3s ease-in-out;
+		}
+
+		/* Classe ajoutée par JavaScript pour ouvrir le menu */
+		.nav.open {
+			max-height: 400px; /* Suffisamment grand pour contenir les liens */
+		}
+
+		.nav li {
+			width: 100%;
+			border-top: 1px solid rgba(255, 255, 255, 0.1); /* Ligne de séparation légère */
+		}
+
+		.nav a {
+			display: block;
+			padding: 15px 20px;
+			width: 100%;
+			box-sizing: border-box;
+		}
+
+		.nav a.btn {
+			text-align: center;
+			width: calc(100% - 40px);
+			margin: 15px 20px;
+		}
+
+		/* Animation pour transformer le hamburger en croix (X) */
+		.menu-toggle.open span:nth-child(1) {
+			transform: translateY(9px) rotate(45deg);
+		}
+		.menu-toggle.open span:nth-child(2) {
+			opacity: 0;
+		}
+		.menu-toggle.open span:nth-child(3) {
+			transform: translateY(-9px) rotate(-45deg);
+		}
+	}
+</style>
+
+<script>
+	// Script pour ouvrir et fermer le menu sur mobile
+	const menuToggle = document.querySelector('.menu-toggle');
+	const navMenu = document.getElementById('nav-menu');
+
+	if (menuToggle && navMenu) {
+		menuToggle.addEventListener('click', () => {
+			navMenu.classList.toggle('open');
+			menuToggle.classList.toggle('open');
+		});
+	}
+</script>

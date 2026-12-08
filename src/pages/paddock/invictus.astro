@@ -1,0 +1,307 @@
+---
+import Layout from '../../layouts/Layout.astro';
+// 1. On utilise import.meta.glob avec { eager: true } pour charger directement les fichiers
+const imageFiles = import.meta.glob('/src/assets/invictus/*.{jpg,jpeg,png,webp}', { eager: true });
+
+// 2. import.meta.glob renvoie un objet. On le transforme en tableau pour pouvoir faire un .map() dessus
+const images = Object.values(imageFiles);
+---
+<Layout title="Invictus">
+	<section class="page-hero">
+    <div class="hero-content">
+      <h1 class="racing-title">Invictus</h1>
+      </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+        <p class="subtitle">Invictus est le dernier véhicule thermique à sortir de notre atelier. Contrairement à ses prédécesseurs, il a été conçu et fabriqué sur 2 ans à cause de l'annulation des compétitions de 2020. Ce temps supplémentaire a permis à l'équipe d'optimiser leur conception et de s'attarder sur l'aérodynamisme du véhicule. Il s'agit donc de la première monoplace Made In EPSA à arborer une lame avant et un aileron en carbone. </p>
+        <p class="subtitle">Invictus a participé à trois compétitions du Formula Student à l'été 2021 : le Formula Student Netherlands, le Formula Student Austria et le Formula Student Germany.</p>
+        <p class="subtitle">C'est le premier véhicule à sortir vainqueur d'une épreuve du Formula Student, étant titré dans l'épreuve d'accélération du prestigieux Formula Student Germany.</p>
+    </div>
+    <div class="image-block">
+      <img src="/logo_invictus.png"/>
+    </div>
+  </section>
+
+    <div class="center-container">
+        <img src="/spec_invictus.png" class="centered-image" />
+    </div>
+
+    <section class="video-section">
+  <!-- Colonne de gauche : La vidéo -->
+  <div class="video-container">
+    <!-- Votre iframe insérée ici -->
+    <iframe 
+      width="560" 
+      height="315" 
+      src="https://www.youtube.com/embed/qeyBoJwQYcU?si=L-TFga7cXsuPzsRl" 
+      title="YouTube video player" 
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      referrerpolicy="strict-origin-when-cross-origin" 
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Colonne de droite : Le texte -->
+  <div class="video-text">
+    <h2>VIDÉO D'INTÉGRATION D'INVICTUS</h2>
+    <p>L'Ecurie Piston Sport Auto de l'Ecole Centrale de Lyon est très fière de vous présenter la vidéo d'intégration de son tout nouveau prototype.</p>
+  </div>
+</section>
+
+  <div class="carousel-wrapper">
+  <button class="carousel-btn prev" aria-label="Image précédente">&#10094;</button>
+  
+  <div class="carousel-track-container">
+    <ul class="carousel-track">
+  {images.map((img: any, index: number) => (
+    <li class="carousel-slide">
+      <img src={img.default.src} alt={`Image ${index + 1}`} />
+    </li>
+  ))}
+</ul>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Image suivante">&#10095;</button>
+</div>
+
+</Layout>
+
+<style>
+    .intro-section {
+    margin-top: 100px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+    .section-label {
+    color: var(--red);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .text-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .image-block img {
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.5s;
+    border: 1px solid var(--border);
+  }
+
+
+	.page-hero {
+    text-align: center;
+    padding-top: 60px; /* Espace entre la ligne et le titre */
+    border-top: 1px solid var(--border); /* Ligne discrète */
+    padding-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .specs-list {
+    list-style-type: none; /* Retire les puces par défaut (optionnel) */
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
+
+  .specs-list li {
+    margin-bottom: 15px; /* Espace entre chaque ligne */
+    line-height: 1.5;
+  }
+
+
+  .carousel-wrapper {
+    margin-top: 200px;
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Taille max du carrousel */
+    margin: 0 auto;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px; /* Optionnel : bords arrondis */
+  }
+
+  .carousel-track {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.6); /* Noir semi-transparent */
+    backdrop-filter: blur(5px); /* Effet verre dépoli moderne */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Bordure discrète */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 50%; /* Boutons parfaitement ronds */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .carousel-btn:hover {
+    background: var(--red, #e60000); /* Fond rouge au survol */
+    border-color: var(--red, #e60000);
+    transform: translateY(-50%) scale(1.15); /* Le bouton grossit légèrement */
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.4); /* Ombre rouge lumineuse */
+    color: white;
+  }
+
+  /* Positionnement légèrement décollé des bords */
+  .prev { left: 15px; }
+  .next { right: 15px; }
+
+
+  .center-container {
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: center;     /* Centre verticalement */
+    min-height: 100vh;       /* Prend toute la hauteur de l'écran */
+    width: 100%;             /* Prend toute la largeur */
+    margin-bottom: 100px;
+  }
+
+  .centered-image {
+    max-width: 100%; /* S'assure que l'image ne dépasse pas de l'écran */
+    height: auto;
+    margin-bottom: 100px;
+  }
+
+  /* Conteneur principal */
+  .video-section {
+    display: flex;
+    align-items: center; 
+    gap: 40px; 
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  /* Conteneur de la vidéo */
+  .video-container {
+    flex: 1; 
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+  }
+
+  /* Force la vidéo à prendre la taille du conteneur (rend le iframe responsive) */
+  .video-container iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Conteneur du texte */
+  .video-text {
+    flex: 1; 
+    font-family: Arial, sans-serif;
+  }
+
+  /* Ajout du petit trait rouge à gauche du titre (comme sur votre capture d'écran) */
+  .video-text h2 {
+    text-transform: uppercase;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #222;
+    border-left: 4px solid #e60000; /* Le trait rouge */
+    padding-left: 10px; /* Espace entre le trait et le texte */
+    font-style: italic; /* Si vous souhaitez correspondre à votre image */
+  }
+
+  .video-text p {
+    line-height: 1.6;
+    color: #444;
+    font-size: 1.1rem;
+  }
+
+  /* Responsive : Passe sur une colonne sur petit écran */
+  @media (max-width: 850px) {
+    .video-section {
+      flex-direction: column;
+    }
+    .video-text h2 {
+      border-left: none;
+      border-bottom: 4px solid #e60000;
+      padding-left: 0;
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+    .video-text {
+      text-align: center;
+    }
+  }
+
+</style>
+
+<script>
+  function setupCarousel() {
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    const moveToSlide = (index: number) => {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    };
+
+    nextButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+      moveToSlide(currentIndex);
+    });
+
+    prevButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+      moveToSlide(currentIndex);
+    });
+
+    // Recalcule la position si on redimensionne la fenêtre (responsive)
+    window.addEventListener('resize', () => moveToSlide(currentIndex));
+  }
+
+  // Initialisation au chargement de la page
+  setupCarousel();
+</script>

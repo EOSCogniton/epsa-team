@@ -1,0 +1,186 @@
+---
+const currentYear = new Date().getFullYear();
+const anglais = /^\/en(\/|$)/.test(Astro.url.pathname);
+---
+
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Colonne 1 : Logo et Description -->
+    <div class="footer-section">
+      <img src="/logo-epsa.png" alt="Logo EPSA" class="footer-logo" />
+      <p>{anglais ? "Formula Student team of École Centrale de Lyon. Technical excellence since 2002." : "Écurie de Formula Student de l'École Centrale de Lyon. L'excellence technique depuis 2002."}</p>
+      <p>{anglais ? "Contact us by email:" : "Contactez nous par mail :"} contact@epsa-team.com</p>
+      <p></p>
+    </div>
+
+    <!-- Colonne 2 : Liens rapides -->
+    <div class="footer-section">
+      <h4>Navigation</h4>
+      {anglais ? (
+      <ul>
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/ecurie">About us</a></li>
+        <li><a href="/en/paddock">The Paddock</a></li>
+        <li><a href="/en/actu">News</a></li>
+        <li><a href="/en/partenaires">Partners</a></li>
+        <li><a href="/en/sponsoring2">Support us</a></li>
+      </ul>
+      ) : (
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/ecurie">L'Écurie</a></li>
+        <li><a href="/paddock">Le Paddock</a></li>
+        <li><a href="/actu">L'Actu</a></li>
+        <li><a href="/partenaires">Partenaires</a></li>
+        <li><a href="/sponsoring2">Nous soutenir</a></li>
+      </ul>
+      )}
+    </div>
+
+    <!-- Colonne 3 : Contact & Réseaux -->
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>36 Avenue Guy de Collongue<br>69134 Écully, France</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/epsa-ecurie-piston-sport-auto/" aria-label="LinkedIn">
+          <!-- Icône SVG LinkedIn -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/ecurie_epsa/" aria-label="Instagram">
+          <!-- Icône SVG Instagram -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@ecurieepsa8111" aria-label="YouTube">
+          <!-- Icône SVG Youtube -->
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {currentYear} EPSA - École Centrale de Lyon. {anglais ? "All rights reserved." : "Tous droits réservés."}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: #0a0a0a; /* Noir plus profond que le header */
+    color: #888;
+    padding: 60px 0 20px 0;
+    margin-top: 80px;
+    border-top: 2px solid #1a1a1a;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-logo {
+    height: 40px;
+    margin-bottom: 20px;
+    filter: grayscale(1) brightness(0.8); /* Look discret */
+  }
+
+  h4 {
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul li {
+    margin-bottom: 10px;
+  }
+
+  a {
+    color: #888;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+  }
+
+  a:hover {
+    color: var(--red);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .social-links a {
+    background: #1a1a1a;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #888; /* Couleur initiale des icônes */
+    transition: 0.3s;
+  }
+
+  /* Modification pour ajuster la taille des logos SVG */
+  .social-links svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.3s ease;
+  }
+
+  /* Comportement au survol (deviennent rouges et grossissent légèrement) */
+  .social-links a:hover {
+    color: var(--red);
+    background: #252525; /* Légère mise en avant du fond rond */
+  }
+
+  .social-links a:hover svg {
+    transform: scale(1.1);
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a1a;
+    font-size: 0.8rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .footer-container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .social-links {
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+// 1. On utilise import.meta.glob avec { eager: true } pour charger directement les fichiers
+const imageFiles = import.meta.glob('/src/assets/valkyriz/*.{jpg,jpeg,png,webp}', { eager: true });
+
+// 2. import.meta.glob renvoie un objet. On le transforme en tableau pour pouvoir faire un .map() dessus
+const images = Object.values(imageFiles);
+---
+<Layout title="Valkyriz">
+	<section class="page-hero">
+    <div class="hero-content">
+      <h1 class="racing-title">Valkyriz</h1>
+      </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="text-block">
+        <p class="subtitle">Valkyriz est le premier véhicule 100% électrique à sortir des ateliers de l'EPSA et de ses partenaires. C'est un défi technique à surmonter pour l'ensemble de l'équipe de par la nature novatrice de ce système de propulsion. D'importants enjeux sécuritaires et scientifiques entourent la conception et la construction de ce véhicule : c'est pourquoi l'EPSA a mis au point un banc permettant d'éprouver et de valider le fonctionnement global de la chaîne de puissance électrique (nommé Bench01). </p>
+        <p class="subtitle">De par la difficulté d'une telle transition, le véhicule Valkyriz est l'aboutissement des efforts combinés de trois saisons EPSA (2021, 2022, 2023).</p>
+        <p class="subtitle">Ce véhicule est le premier véhicule de l'écurie qui n'a pas uniquement vocation à participer aux compétitions, puisqu'il remplira le rôle de banc d'essai. Il permettra de tester système par système toutes les optimisations à venir sur les prochains véhicules de l'EPSA.</p>
+        <p class="subtitle">Après avoir participé au FS Suisse, il a été lié au Banc Bench01, le faisant évoluer en un banc d'essai haute et basse puissance, le ValkyBench.</p>
+    </div>
+    <div class="image-block">
+      <img src="/logo_valkyriz.png"/>
+    </div>
+  </section>
+
+  <div class="carousel-wrapper">
+  <button class="carousel-btn prev" aria-label="Image précédente">&#10094;</button>
+  
+  <div class="carousel-track-container">
+    <ul class="carousel-track">
+  {images.map((img: any, index: number) => (
+    <li class="carousel-slide">
+      <img src={img.default.src} alt={`Image ${index + 1}`} />
+    </li>
+  ))}
+</ul>
+  </div>
+
+  <button class="carousel-btn next" aria-label="Image suivante">&#10095;</button>
+</div>
+
+</Layout>
+
+<style>
+    .intro-section {
+    margin-top: 100px;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+    .section-label {
+    color: var(--red);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .text-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .image-block img {
+    width: 100%;
+    border-radius: 8px;
+    transition: 0.5s;
+    border: 1px solid var(--border);
+  }
+
+
+	.page-hero {
+    text-align: center;
+    padding-top: 60px; /* Espace entre la ligne et le titre */
+    border-top: 1px solid var(--border); /* Ligne discrète */
+    padding-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .specs-list {
+    list-style-type: none; /* Retire les puces par défaut (optionnel) */
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
+
+  .specs-list li {
+    margin-bottom: 15px; /* Espace entre chaque ligne */
+    line-height: 1.5;
+  }
+
+
+  .carousel-wrapper {
+    margin-top: 200px;
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* Taille max du carrousel */
+    margin: 0 auto;
+  }
+
+  .carousel-track-container {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px; /* Optionnel : bords arrondis */
+  }
+
+  .carousel-track {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    transition: transform 0.4s ease-in-out;
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(10, 10, 10, 0.6); /* Noir semi-transparent */
+    backdrop-filter: blur(5px); /* Effet verre dépoli moderne */
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2); /* Bordure discrète */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 18px;
+    border-radius: 50%; /* Boutons parfaitement ronds */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .carousel-btn:hover {
+    background: var(--red, #e60000); /* Fond rouge au survol */
+    border-color: var(--red, #e60000);
+    transform: translateY(-50%) scale(1.15); /* Le bouton grossit légèrement */
+    box-shadow: 0 6px 15px rgba(230, 0, 0, 0.4); /* Ombre rouge lumineuse */
+    color: white;
+  }
+
+  /* Positionnement légèrement décollé des bords */
+  .prev { left: 15px; }
+  .next { right: 15px; }
+
+</style>
+
+<script>
+  function setupCarousel() {
+    const track = document.querySelector('.carousel-track') as HTMLElement;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    const moveToSlide = (index: number) => {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      track.style.transform = `translateX(-${index * slideWidth}px)`;
+    };
+
+    nextButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+      moveToSlide(currentIndex);
+    });
+
+    prevButton?.addEventListener('click', () => {
+      currentIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+      moveToSlide(currentIndex);
+    });
+
+    // Recalcule la position si on redimensionne la fenêtre (responsive)
+    window.addEventListener('resize', () => moveToSlide(currentIndex));
+  }
+
+  // Initialisation au chargement de la page
+  setupCarousel();
+</script>

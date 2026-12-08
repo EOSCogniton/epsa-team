@@ -1,0 +1,49 @@
+---
+// Le bouton apparaît tout seul dès que src/pages/en/ contient une page du même nom.
+const pagesAnglaises = Object.keys(import.meta.glob('../pages/en/**/*.astro'))
+  .map((fichier) => fichier.replace('../pages/en/', '').replace('.astro', ''));
+
+const anglais = /^\/en(\/|$)/.test(Astro.url.pathname);
+const chemin = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/+$/, '') || '/';
+const nom = chemin === '/' ? 'index' : chemin.slice(1);
+const cheminAnglais = chemin === '/' ? '/en/' : `/en${chemin}`;
+---
+
+{pagesAnglaises.includes(nom) && (
+  <nav class="lang-switch" aria-label="Langue / Language">
+    <a href={chemin} class:list={{ active: !anglais }} lang="fr" aria-label="Français" title="Français">
+      <svg viewBox="0 0 3 2" aria-hidden="true">
+        <path fill="#fff" d="M0 0h3v2H0z"/>
+        <path fill="#002654" d="M0 0h1v2H0z"/>
+        <path fill="#CE1126" d="M2 0h1v2H2z"/>
+      </svg>
+    </a>
+    <a href={cheminAnglais} class:list={{ active: anglais }} lang="en" aria-label="English" title="English">
+      <svg viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true">
+        <clipPath id="gb-diagonales">
+          <path d="M30 15h30v15zv15H0zH0V0zV0h30z"/>
+        </clipPath>
+        <path fill="#012169" d="M0 0h60v30H0z"/>
+        <path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/>
+        <path stroke="#C8102E" stroke-width="4" clip-path="url(#gb-diagonales)" d="M0 0l60 30M60 0L0 30"/>
+        <path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/>
+        <path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/>
+      </svg>
+    </a>
+  </nav>
+)}
+
+<style>
+  .lang-switch { display: flex; gap: 4px; }
+  a {
+    display: flex;
+    padding: 3px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    opacity: 0.5;
+  }
+  a:hover { opacity: 1; }
+  a.active { opacity: 1; border-color: var(--red); }
+  /* Taille des drapeaux */
+  svg { display: block; width: 18px; height: 12px; }
+</style>
