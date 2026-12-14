@@ -374,20 +374,25 @@ import Layout from '../../layouts/Layout.astro';
   }
 
   @media (max-width: 768px) {
-    .profile-card {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    
-    .profile-content h2 {
-      border-left: none; 
-      border-bottom: 4px solid var(--red);
-      padding-left: 0;
-      padding-bottom: 10px;
-      display: inline-block;
-    }
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
+
+  /* La photo passe toujours au-dessus du texte */
+  .profile-photo {
+    order: -1;
+  }
+
+  .profile-content h2 {
+    border-left: none;
+    border-bottom: 4px solid var(--red);
+    padding-left: 0;
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+}
 
   /* Anciens styles conservés */
   .intro-section {

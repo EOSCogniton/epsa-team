@@ -144,27 +144,27 @@ const anglais = /^\/en(\/|$)/.test(Astro.url.pathname);
 		.nav { margin-left: 0; }
 
 		.nav {
-			position: absolute;
-			top: 100%; /* S'affiche juste en dessous du header */
-			left: 0;
-			width: 100%;
-			background: var(--black);
-			border-bottom: 2px solid var(--red);
-			flex-direction: column;
-			align-items: flex-start;
-			padding: 0;
-			gap: 0;
-			
-			/* Caché par défaut avec une animation fluide */
-			max-height: 0;
-			overflow: hidden;
-			transition: max-height 0.3s ease-in-out;
-		}
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 100%;
+	background: var(--black);
+	/* border-bottom retiré d'ici */
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 0;
+	margin: 0; /* voir note ci-dessous */
+	gap: 0;
 
-		/* Classe ajoutée par JavaScript pour ouvrir le menu */
-		.nav.open {
-			max-height: 400px; /* Suffisamment grand pour contenir les liens */
-		}
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease-in-out;
+}
+
+.nav.open {
+	max-height: 400px;
+	border-bottom: 2px solid var(--red); /* visible seulement menu ouvert */
+}
 
 		.nav li {
 			width: 100%;
