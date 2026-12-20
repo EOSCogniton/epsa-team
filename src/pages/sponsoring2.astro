@@ -296,6 +296,22 @@ import Layout from '../layouts/Layout.astro';
     max-width: 600px;
   }
 
+  .contact-form input,
+.contact-form select,
+.contact-form textarea {
+  box-sizing: border-box;
+}
+
+@media (max-width: 850px) {
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea { font-size: 16px; }
+
+  .offer-card,
+  .technical-card,
+  .donation-content { padding: 25px; }
+}
+
   /* --- RESPONSIVE --- */
   @media (max-width: 900px) {
     .brochures-grid {

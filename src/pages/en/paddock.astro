@@ -213,7 +213,8 @@ const photo = (chemin: string) => photos[chemin]?.default.src;
   .filter-bar {
     display: flex;
     justify-content: center;
-    gap: 20px;
+      flex-wrap: wrap;
+  gap: 12px 20px;
     margin-bottom: 50px;
     font-weight: 900;
     font-size: 0.8rem;
