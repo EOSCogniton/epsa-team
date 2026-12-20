@@ -77,8 +77,20 @@ const nombreDeMonoplaces = monoplaces.length;
   </section>
 
   <section class="video">
-    <!-- Vidéo de présentation -->
-  </section>
+  <div class="video-content">
+    <h2>EPSA IN VIDEO</h2>
+    <p>
+      Discover Discoveriz'27.
+    </p>
+  </div>
+
+  <div class="video-frame">
+    <video controls preload="metadata" playsinline>
+      <source src="/presentation.mp4#t=0.1" type="video/mp4" />
+      Your browser does not support video playback.
+    </video>
+  </div>
+</section>
 </Layout>
 
 <style>
@@ -254,24 +266,61 @@ const nombreDeMonoplaces = monoplaces.length;
     text-align: left;
   }
 
-  @media (max-width: 768px) {
-  .profile-card {
-    flex-direction: column;
-    gap: 20px;
+    /* --- VIDÉO --- */
+  .video {
+    max-width: 900px;
+    margin: 0 auto 100px;
   }
 
-  .profile-photo {
+  .video-content { margin-bottom: 30px; }
+
+  .video-content h2 {
+    margin: 0 0 15px 0;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    color: hsl(0, 5%, 11%);
+  }
+
+  .video-content p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .video-frame {
+    border-radius: 8px;
+    overflow: hidden;
+    border-bottom: 4px solid var(--red);
+    box-shadow: var(--shadow);
+    line-height: 0;
+  }
+
+  .video-frame video {
+    display: block;
     width: 100%;
+    height: auto;
   }
 
-  .profile-photo img {
-    width: 100%;
-    height: 200px;
-  }
-
+  /* --- MOBILE --- */
   @media (max-width: 768px) {
-  h1 { font-size: 2.2rem; }
-  .cta-text { padding: 30px 24px; }
-  .mission { padding: 60px 20px; }
-}
+    .profile-card {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-photo { width: 100%; }
+
+    .profile-photo img {
+      width: 100%;
+      height: 200px;
+    }
+
+    h1 { font-size: 2.2rem; }
+    .cta-text { padding: 30px 24px; }
+    .mission { padding: 60px 20px; }
+
+    .video { margin-bottom: 60px; }
+    .video-content h2 { font-size: 1.5rem; }
+  }
 </style>
